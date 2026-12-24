@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>на зелено — legal</title>
+<meta name="theme-color" content="#F1EFF8">
+<link rel="preload" href="fonts/Onest-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Onest;src:url(fonts/Onest-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/Onest-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/Onest-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/Onest-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--bg:#F1EFF8;--card:#FFFFFF;--ink:#24262C;--muted:#636771;--brand:#155A36;--deep:#0F3B2E;
+--lime:#A8E936;--mint:#E0EDE3;--mint-stroke:#DDF5E5;--line:#E6E6ED}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.logo{font-weight:700;font-size:22px;color:var(--deep);text-decoration:none;letter-spacing:-.01em}
+.logo i{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--lime);margin-left:.08em}
+.langs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.langs a{font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:999px;border:.5px solid transparent}
+.langs a.on{background:var(--mint);border-color:var(--mint-stroke);color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px}
+h1{font-weight:700;font-size:32px;line-height:1.2;color:var(--deep);margin:0 0 8px;letter-spacing:-.015em}
+.date{color:var(--muted);font-size:15px;margin:0 0 28px}
+h2{font-weight:600;font-size:19px;color:var(--brand);margin:28px 0 6px}
+h2 span{color:var(--muted);font-weight:500;margin-right:6px}
+p{margin:0}
+a{color:var(--brand);text-underline-offset:2px;word-break:break-word}
+strong{font-weight:600;color:var(--deep)}
+footer{margin-top:24px;color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+.docs{display:grid;gap:12px;margin-top:8px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:16px;background:var(--bg);text-decoration:none;color:var(--deep);font-weight:600;font-size:18px}
+.doc:after{content:"→";color:var(--brand)}
+.doc:hover{background:var(--mint)}
+.js section[data-lang]{display:none}.js section[data-lang].on{display:block}
+section[data-lang]+section[data-lang]{margin-top:24px}
+.js section[data-lang]+section[data-lang]{margin-top:0}
+@media (max-width:520px){.card{padding:24px 18px;border-radius:20px}h1{font-size:26px}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="index.html" data-keep="index.html">на зелено<i></i></a><nav class="langs" aria-label="Language"><a href="?lang=en" data-lang="en" lang="en">EN</a><a href="?lang=bg" data-lang="bg" lang="bg">BG</a><a href="?lang=ru" data-lang="ru" lang="ru">RU</a></nav></header>
+<section data-lang="en" lang="en" class="card"><h1 data-title="на зелено">на зелено</h1><p class="date">Bulgarian driving theory, category B</p><div class="docs"><a class="doc" href="privacy.html?lang=en">Privacy Policy</a><a class="doc" href="terms.html?lang=en">Terms of Use</a></div></section>
+<section data-lang="bg" lang="bg" class="card"><h1 data-title="на зелено">на зелено</h1><p class="date">Теория за шофьорска книжка, категория B</p><div class="docs"><a class="doc" href="privacy.html?lang=bg">Политика за поверителност</a><a class="doc" href="terms.html?lang=bg">Условия за ползване</a></div></section>
+<section data-lang="ru" lang="ru" class="card"><h1 data-title="на зелено">на зелено</h1><p class="date">Теория на права в Болгарии, категория B</p><div class="docs"><a class="doc" href="privacy.html?lang=ru">Политика конфиденциальности</a><a class="doc" href="terms.html?lang=ru">Условия использования</a></div></section>
+<footer><span><a href="mailto:ranguelovstanislav@gmail.com">ranguelovstanislav@gmail.com</a></span></footer>
+</div>
+<script>var T={"en": {"home": "All documents", "privacy": "Privacy Policy", "terms": "Terms of Use"}, "bg": {"home": "Всички документи", "privacy": "Политика за поверителност", "terms": "Условия за ползване"}, "ru": {"home": "Все документы", "privacy": "Политика конфиденциальности", "terms": "Условия использования"}};
+(function(){var L=["en","bg","ru"],q=new URLSearchParams(location.search).get("lang"),h=location.hash.slice(1),
+n=(navigator.language||"en").slice(0,2),l=L.indexOf(q)>=0?q:L.indexOf(h)>=0?h:L.indexOf(n)>=0?n:"en";
+document.documentElement.classList.add("js");
+function set(x){l=x;document.documentElement.lang=x;
+document.querySelectorAll("section[data-lang]").forEach(function(s){s.classList.toggle("on",s.dataset.lang===x)});
+document.querySelectorAll(".langs a").forEach(function(a){a.classList.toggle("on",a.dataset.lang===x)});
+document.querySelectorAll("a[data-keep]").forEach(function(a){a.href=a.dataset.keep+"?lang="+x});
+document.querySelectorAll("[data-k]").forEach(function(a){a.textContent=T[x][a.dataset.k]});
+var t=document.querySelector("section.on [data-title]");if(t)document.title=t.dataset.title}
+document.querySelectorAll(".langs a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();
+set(a.dataset.lang);history.replaceState(null,"","?lang="+a.dataset.lang)})});set(l)})();
+</script>
+</body>
+</html>
